@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#332317">
+<title>Roltree.pro — Estudio IA</title>
+<style>
+:root {
+  --brown:#332317;
+  --gold:#C59B27;
+  --cream:#F8F7F4;
+  --gray:#6B7280;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:var(--brown);
+  color:white;
+  padding:22px 18px;
+}
+.brand {font-size:26px;font-weight:800}
+.brand span {color:#E5C158}
+header p {color:#e8ded2;font-size:13px}
+main {max-width:760px;margin:auto;padding:18px}
+.card {
+  background:white;border:1px solid #e5e7eb;
+  border-radius:16px;padding:18px;margin-bottom:16px;
+}
+h2 {font-size:19px;margin-top:0}
+label {display:block;font-weight:bold;margin:15px 0 7px}
+input,select {
+  width:100%;padding:14px;border:1px solid #d1d5db;
+  border-radius:10px;font-size:16px;background:white;
+}
+button {
+  width:100%;padding:15px;border:0;border-radius:11px;
+  background:var(--gold);color:#24190d;
+  font-size:16px;font-weight:bold;margin-top:18px;
+}
+.small {font-size:12px;color:var(--gray)}
+.steps {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step {background:#f8f7f4;padding:13px;border-radius:10px;font-size:13px}
+#result {white-space:pre-wrap;line-height:1.6}
+footer {text-align:center;color:var(--gray);padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Roltree<span>.pro</span></div>
+  <p>Tu estudio de creación de videos con inteligencia artificial</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Crear un nuevo video</h2>
+    <p class="small">Configura tu idea para comenzar la producción.</p>
+    <label for="topic">Tema del video</label>
+    <input id="topic" placeholder="Ej. 7 secretos del océano">
+    <label for="style">Estilo visual</label>
+    <select id="style">
+      <option>Documental cinematográfico</option>
+      <option>Animación 3D</option>
+      <option>Fotonovela / cómic</option>
+      <option>Reflexión cinematográfica</option>
+      <option>UGC</option>
+    </select>
+    <label for="format">Formato del contenido</label>
+    <select id="format">
+      <option>Curiosidades y datos impactantes</option>
+      <option>Storytelling con giro</option>
+      <option>Lista de consejos</option>
+      <option>Tutorial exprés</option>
+      <option>Mito contra realidad</option>
+    </select>
+    <label for="duration">Duración</label>
+    <select id="duration">
+      <option value="30">30 segundos</option>
+      <option value="45" selected>45 segundos</option>
+      <option value="60">60 segundos</option>
+    </select>
+    <button onclick="createDraft()">Preparar mi proyecto</button>
+  </section>
+
+  <section class="card">
+    <h2>Estudio de producción</h2>
+    <div class="steps">
+      <div class="step">① Guion y ganchos</div>
+      <div class="step">② Personajes</div>
+      <div class="step">③ Escenas y prompts</div>
+      <div class="step">④ Estudio de video</div>
+      <div class="step">⑤ SEO por red</div>
+      <div class="step">⑥ Monetización</div>
+    </div>
+  </section>
+
+  <section class="card" id="output" hidden>
+    <h2>Proyecto preparado</h2>
+    <div id="result"></div>
+  </section>
+</main>
+<footer>Roltree.pro · Producción creativa con IA</footer>
+<script>
+function createDraft() {
+  const topic = document.getElementById('topic').value.trim();
+  if (!topic) {
+    alert('Escribe primero el tema de tu video.');
+    return;
+  }
+  const style = document.getElementById('style').value;
+  const format = document.getElementById('format').value;
+  const duration = document.getElementById('duration').value;
+  const output = document.getElementById('output');
+  document.getElementById('result').textContent =
+    'Tema: ' + topic +
+    '\nEstilo: ' + style +
+    '\nFormato: ' + format +
+    '\nDuración: ' + duration + ' segundos' +
+    '\n\nEstado: Proyecto configurado. ' +
+    '\n\nSiguiente etapa: conectar el generador de guiones, voz y video.';
+  output.hidden = false;
+  output.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
